@@ -1,0 +1,112 @@
+---
+import Mark from './Mark.astro';
+import { services } from '../data/site';
+---
+
+<section class="services" id="servicos" aria-labelledby="servicos-titulo">
+  <div class="container">
+    <div class="intro">
+      <h2 id="servicos-titulo">Como acompanhamos o seu pedido</h2>
+      <p class="lead">
+        Serviços pensados para responder às suas necessidades com rapidez, segurança e total transparência.
+      </p>
+    </div>
+
+    <ol class="steps" role="list">
+      {
+        services.map(({ title, text, stage }) => (
+          <li class="step">
+            <Mark stage={stage} class="step-mark" />
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .services {
+    padding-block: var(--section);
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .lead {
+    max-width: 34rem;
+    color: var(--color-text-soft);
+  }
+
+  .steps {
+    display: grid;
+    margin-top: clamp(2.5rem, 2rem + 2vw, 4.5rem);
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: clamp(3.75rem, 18vw, 5.5rem) minmax(0, 1fr);
+    gap: clamp(1.25rem, 5vw, 2rem);
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .step p {
+    max-width: 34rem;
+    margin-top: var(--space-2);
+    color: var(--color-text-soft);
+  }
+
+  .step :global(.step-mark) {
+    --mark-pending: var(--neutral-200);
+
+    width: 100%;
+    color: var(--color-brand);
+  }
+
+  @media (min-width: 40em) and (max-width: 61.99em) {
+    .steps {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-7);
+    }
+
+    .step {
+      align-content: start;
+      grid-template-columns: 1fr;
+    }
+
+    .step :global(.step-mark) {
+      width: 6rem;
+    }
+  }
+
+  @media (min-width: 62em) {
+    .intro {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      align-items: end;
+      column-gap: var(--space-8);
+    }
+
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: clamp(1.75rem, 3vw, 3.5rem);
+    }
+
+    .step {
+      align-content: start;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      padding-block: 0;
+      border-top: 0;
+    }
+
+    .step :global(.step-mark) {
+      width: min(100%, 10rem);
+    }
+  }
+</style>

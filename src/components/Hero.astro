@@ -1,0 +1,100 @@
+---
+import Mark from './Mark.astro';
+import { contact, site } from '../data/site';
+---
+
+<section class="hero on-brand" id="topo">
+  <div class="container inner">
+    <div class="copy">
+      <h1>Crédito para funcionários públicos, acompanhado do início ao fim.</h1>
+      <p class="lead">
+        A {site.name} é uma consultoria financeira em Maputo. Analisamos o seu perfil, simplificamos a
+        documentação e orientamos o seu pedido com rapidez, segurança e transparência.
+      </p>
+      <div class="actions">
+        <a class="button button--primary" href="#credito">Solicitar crédito</a>
+        <a class="button button--outline" href={`tel:${contact.phone.e164}`}>Ligar {contact.phone.display}</a>
+      </div>
+    </div>
+    <Mark class="hero-mark" />
+  </div>
+</section>
+
+<style>
+  .hero {
+    /* Flow root: the mark's negative margin crops it here instead of pulling the next section up. */
+    display: flow-root;
+    overflow: clip;
+  }
+
+  .inner {
+    display: flow-root;
+  }
+
+  .copy {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(2.75rem, 1.5rem + 6vw, 7.5rem) var(--space-7);
+  }
+
+  .lead {
+    max-width: 36rem;
+    margin-top: var(--space-5);
+    color: var(--color-on-brand-soft);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .hero :global(.hero-mark) {
+    --mark-ring: var(--green-800);
+    --mark-dot: var(--color-on-brand);
+
+    width: min(88%, 26rem);
+    margin: 0 -8% -26% auto;
+  }
+
+  .hero :global(.mark-check) {
+    animation: settle 600ms var(--ease) backwards;
+  }
+
+  @keyframes settle {
+    from {
+      transform: translateY(-1.5rem);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 29.99em) {
+    .actions .button {
+      flex: 1 1 100%;
+    }
+  }
+
+  @media (min-width: 52em) {
+    .inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .copy {
+      padding-block: clamp(4.5rem, 1rem + 7vw, 8rem);
+    }
+
+    .hero :global(.hero-mark) {
+      position: absolute;
+      bottom: 0;
+      left: 60%;
+      width: clamp(32rem, 54vw, 50rem);
+      max-width: none;
+      margin: 0;
+      transform: translateY(20%);
+    }
+  }
+</style>

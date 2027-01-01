@@ -1,0 +1,31 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Base from '../layouts/Base.astro';
+import { contact, site } from '../data/site';
+---
+
+<Base title={`Página não encontrada | ${site.name}`} indexable={false}>
+  <Header base="/" />
+  <main class="container">
+    <h1>Esta página não existe</h1>
+    <p class="lead">
+      O endereço pode estar incorreto ou a página pode ter sido removida. Volte ao início ou ligue para{' '}
+      <a href={`tel:${contact.phone.e164}`}>{contact.phone.display}</a>.
+    </p>
+    <a class="button button--solid" href="/">Voltar ao início</a>
+  </main>
+  <Footer base="/" />
+</Base>
+
+<style>
+  main {
+    padding-block: var(--section);
+  }
+
+  .lead {
+    max-width: 36rem;
+    margin-block: var(--space-5) var(--space-6);
+    color: var(--color-text-soft);
+  }
+</style>

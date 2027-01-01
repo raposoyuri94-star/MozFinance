@@ -1,0 +1,111 @@
+---
+import Logo from './Logo.astro';
+import { contact, navigation, site } from '../data/site';
+
+interface Props {
+  base?: '' | '/';
+}
+
+const { base = '' } = Astro.props;
+const { address, email, phone } = contact;
+---
+
+<footer class="footer on-brand">
+  <div class="container grid">
+    <div>
+      <Logo layout="stacked" class="footer-logo" />
+      <p class="tagline">{site.tagline}</p>
+    </div>
+
+    <nav aria-label="Rodapé">
+      <ul role="list">
+        {
+          navigation.map(({ label, href }) => (
+            <li>
+              <a href={`${base}${href}`}>{label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <ul role="list">
+      <li><a href={`tel:${phone.e164}`}>{phone.display}</a></li>
+      <li><a href={`mailto:${email}`}>{email}</a></li>
+      <li class="plain">{address.street}<br />{address.city}, {address.country}</li>
+    </ul>
+
+    <p class="legal">© {site.name}. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) calc(var(--space-6) + env(safe-area-inset-bottom));
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .footer :global(.footer-logo) {
+    display: block;
+    width: 11rem;
+    height: auto;
+  }
+
+  .tagline {
+    margin-top: var(--space-4);
+    color: var(--color-on-brand-soft);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-on-brand);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .plain {
+    padding-block: var(--space-2);
+    color: var(--color-on-brand-soft);
+  }
+
+  .legal {
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border-on-brand);
+    color: var(--color-on-brand-soft);
+    font-size: var(--text-caption);
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      text-decoration: underline;
+    }
+  }
+
+  @media (min-width: 26em) {
+    .grid {
+      grid-template-columns: auto 1fr;
+      column-gap: clamp(2.5rem, 10vw, 6rem);
+    }
+
+    .grid > :first-child,
+    .legal {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 52em) {
+    .grid {
+      grid-template-columns: 1fr auto auto;
+    }
+
+    .grid > :first-child {
+      grid-column: auto;
+    }
+  }
+</style>

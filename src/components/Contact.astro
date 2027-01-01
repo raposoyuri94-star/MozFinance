@@ -1,0 +1,103 @@
+---
+import ContactForm from './ContactForm.astro';
+import { contact } from '../data/site';
+
+const { address, email, mapUrl, phone } = contact;
+---
+
+<section class="contact" id="contacto" aria-labelledby="contacto-titulo">
+  <div class="container grid">
+    <div class="details">
+      <h2 id="contacto-titulo">Adira ao crédito do funcionário público</h2>
+      <p class="lead">
+        Obtenha o crédito de que precisa, com rapidez e segurança. Fale connosco e receba orientação para o
+        seu pedido.
+      </p>
+      <address>
+        <a class="phone" href={`tel:${phone.e164}`}>{phone.display}</a>
+        <a href={`mailto:${email}`}>{email}</a>
+        <a href={mapUrl} target="_blank" rel="noopener">
+          {address.street}, {address.city}<span class="map">Ver no mapa</span>
+        </a>
+      </address>
+    </div>
+    <ContactForm />
+  </div>
+</section>
+
+<style>
+  .contact {
+    --color-link: var(--color-brand);
+    --color-focus: var(--color-brand);
+
+    padding-block: var(--section);
+    background: var(--color-accent);
+    color: var(--color-brand);
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .lead {
+    max-width: 32rem;
+    margin-top: var(--space-4);
+  }
+
+  address {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-1);
+    margin-top: var(--space-6);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  address a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-3);
+    min-height: 2.75rem;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .phone {
+    font-family: var(--font-display);
+    font-size: clamp(1.625rem, 1.2rem + 2vw, 2.5rem);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .map {
+    text-decoration: underline;
+  }
+
+  @media (hover: hover) {
+    address a:hover {
+      text-decoration: underline;
+    }
+  }
+
+  @media (min-width: 62em) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(3rem, 7vw, 7rem);
+    }
+
+    /* Details run the height of the form: the pitch at the top, how to reach us at the foot. */
+    .details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    address {
+      margin-top: auto;
+      padding-top: var(--space-6);
+    }
+  }
+</style>

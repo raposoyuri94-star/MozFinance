@@ -1,0 +1,144 @@
+---
+import { Picture } from 'astro:assets';
+import photo from '../assets/praca-da-independencia-maputo.jpg';
+import { principles, site } from '../data/site';
+---
+
+<section class="about" id="sobre" aria-labelledby="sobre-titulo">
+  <figure class="figure">
+    <Picture
+      src={photo}
+      formats={['avif', 'webp']}
+      widths={[480, 768, 1080, 1440, 2000]}
+      sizes="(min-width: 62em) 55vw, 100vw"
+      quality={60}
+      loading="lazy"
+      decoding="async"
+      alt="Vista da Praça da Independência, em Maputo, com a estátua de Samora Machel e a Catedral."
+    />
+    <figcaption>
+      Praça da Independência, Maputo. Fotografia recortada de{' '}
+      <a href="https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_da_Independ%C3%AAncia,_Maputo_2025.jpg">Salazar Sérgio</a>,{' '}
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt">CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+
+  <div class="text">
+    <h2 id="sobre-titulo">Quem somos</h2>
+    <p class="lead">
+      A {site.name} é uma consultoria financeira especializada em crédito para funcionários públicos em
+      Moçambique. Trabalhamos com integridade, rapidez e compromisso com a satisfação dos nossos clientes.
+    </p>
+    <dl>
+      {
+        principles.map(({ title, text }) => (
+          <div>
+            <dt>{title}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--color-surface);
+  }
+
+  .figure {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .figure :global(picture) {
+    display: block;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .figure :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: 45% 50%;
+  }
+
+  figcaption {
+    padding: var(--space-3) var(--gutter) 0;
+    color: var(--color-text-soft);
+    font-size: var(--text-caption);
+    line-height: 1.45;
+  }
+
+  figcaption a {
+    color: inherit;
+  }
+
+  .text {
+    padding: var(--space-7) var(--gutter) var(--section);
+  }
+
+  .lead {
+    max-width: 38rem;
+    margin-top: var(--space-5);
+  }
+
+  dl {
+    max-width: 38rem;
+    margin-top: var(--space-7);
+  }
+
+  dl > div {
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  dt {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  dd {
+    margin-top: var(--space-1);
+    color: var(--color-text-soft);
+  }
+
+  @media (min-width: 62em) {
+    .about {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+
+    .figure {
+      position: relative;
+    }
+
+    .figure :global(picture) {
+      position: absolute;
+      inset: 0;
+    }
+
+    .figure :global(img) {
+      aspect-ratio: auto;
+    }
+
+    figcaption {
+      position: absolute;
+      inset: auto auto 0 0;
+      max-width: 100%;
+      padding: var(--space-2) var(--space-4);
+      background: var(--color-surface);
+    }
+
+    /* The text column ends on the same right edge as .container. */
+    .text {
+      padding: var(--section) max(var(--gutter), (100vw - var(--container)) / 2) var(--section)
+        clamp(3rem, 5vw, 5.5rem);
+    }
+  }
+</style>

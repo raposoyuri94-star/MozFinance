@@ -1,0 +1,50 @@
+---
+import { markDot, markPaths, markViewBox, type MarkStage } from './mark';
+
+interface Props {
+  /** Parts beyond this stage are drawn in the "pending" tint. */
+  stage?: MarkStage;
+  class?: string;
+}
+
+const { stage = 'complete', class: className } = Astro.props;
+const ringDone = stage === 'ring' || stage === 'complete';
+---
+
+<svg class:list={['mark', className]} viewBox={markViewBox} aria-hidden="true" focusable="false">
+  <path class:list={['mark-ring', { 'is-pending': !ringDone }]} d={markPaths.ring}></path>
+  {stage === 'half' && <path class="mark-ring" d={markPaths.half} />}
+  <path class:list={['mark-check', { 'is-pending': stage !== 'complete' }]} d={markPaths.check}></path>
+  <circle class="mark-dot" {...markDot}></circle>
+</svg>
+
+<style>
+  .mark {
+    display: block;
+    height: auto;
+  }
+
+  path {
+    stroke-width: 4;
+    stroke-linejoin: round;
+  }
+
+  .mark-ring {
+    fill: var(--mark-ring, currentcolor);
+    stroke: var(--mark-ring, currentcolor);
+  }
+
+  .mark-check {
+    fill: var(--mark-check, var(--color-accent));
+    stroke: var(--mark-check, var(--color-accent));
+  }
+
+  .mark-dot {
+    fill: var(--mark-dot, currentcolor);
+  }
+
+  .is-pending {
+    fill: var(--mark-pending);
+    stroke: var(--mark-pending);
+  }
+</style>

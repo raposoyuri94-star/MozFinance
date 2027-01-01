@@ -1,0 +1,31 @@
+---
+import { markDot, markPaths } from './mark';
+import { wordmarkPaths } from './wordmark';
+import { site } from '../data/site';
+
+interface Props {
+  /** "stacked" is the original lockup; "inline" sets the same artwork on one line. */
+  layout?: 'inline' | 'stacked';
+  class?: string;
+}
+
+const { layout = 'inline', class: className } = Astro.props;
+const inline = layout === 'inline';
+---
+
+<svg
+  class:list={['logo', className]}
+  viewBox={inline ? '13 12 1500 302' : '-274 12 888 458'}
+  role="img"
+  aria-label={site.name}
+>
+  <g stroke-width="4" stroke-linejoin="round">
+    <path fill="#fff" stroke="#fff" d={markPaths.ring}></path>
+    <path fill="var(--color-accent)" stroke="var(--color-accent)" d={markPaths.check}></path>
+    <circle fill="#fff" {...markDot}></circle>
+  </g>
+  <g fill-rule="evenodd" transform={inline ? 'translate(312 -448) scale(1.26)' : 'translate(-340 -80)'}>
+    <path fill="var(--color-accent)" d={wordmarkPaths.moz}></path>
+    <path fill="#fff" d={wordmarkPaths.finance}></path>
+  </g>
+</svg>
