@@ -35,5 +35,5 @@ Publique o conteúdo de `dist/`. O servidor deve responder com `404.html` e o c�
 
 ## Créditos
 
-- Fotografia: [Praça da Independência, Maputo 2025](https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_da_Independ%C3%AAncia,_Maputo_2025.jpg), de Salazar Sérgio, CC BY-SA 4.0, recortada e redimensionada. O crédito na página é obrigatório.
+- Fotografia: [Maputo 1. prosinca 2026](https://commons.wikimedia.org/wiki/File:Maputo_1._prosinca_2026.jpg), domínio público (CC0). Não exige crédito na página.
 - Letra: Red Hat Display e Red Hat Text, licença SIL OFL 1.1.
