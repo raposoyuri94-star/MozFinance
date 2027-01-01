@@ -36,6 +36,8 @@ export function initContactForm(): void {
   const endpoint = form.dataset['endpoint'] ?? '';
   const submitLabel = submit.textContent?.trim() ?? '';
   const panels = [...form.querySelectorAll<HTMLElement>('[data-status]')];
+  const copyButton = form.querySelector<HTMLButtonElement>('[data-copy]');
+  const copyLabel = copyButton?.textContent?.trim() ?? '';
   let lastMessage = '';
 
   form.noValidate = true;
@@ -117,18 +119,17 @@ export function initContactForm(): void {
 
     const body = encodeURIComponent(lastMessage);
     const sms = form.querySelector<HTMLAnchorElement>('[data-sms]');
+    if (copyButton) copyButton.textContent = copyLabel;
     if (sms) sms.href = `sms:${contact.phone.e164}?&body=${body}`;
     showStatus('draft');
     const subject = encodeURIComponent(`Pedido de crédito: ${enquiry.nome}`);
     window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
   });
 
-  form.querySelector<HTMLButtonElement>('[data-copy]')?.addEventListener('click', (event) => {
-    const button = event.currentTarget;
-    if (!(button instanceof HTMLButtonElement)) return;
+  copyButton?.addEventListener('click', () => {
     navigator.clipboard.writeText(lastMessage).then(
-      () => (button.textContent = 'Mensagem copiada'),
-      () => (button.textContent = 'Não foi possível copiar'),
+      () => (copyButton.textContent = 'Mensagem copiada'),
+      () => (copyButton.textContent = 'Não foi possível copiar'),
     );
   });
 }
