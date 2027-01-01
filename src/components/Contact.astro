@@ -27,12 +27,8 @@ const { address, email, mapUrl, phone } = contact;
 
 <style>
   .contact {
-    --color-link: var(--color-brand);
-    --color-focus: var(--color-brand);
-
     padding-block: var(--section);
-    background: var(--color-accent);
-    color: var(--color-brand);
+    background: var(--color-surface);
   }
 
   .grid {
@@ -43,6 +39,7 @@ const { address, email, mapUrl, phone } = contact;
   .lead {
     max-width: 32rem;
     margin-top: var(--space-4);
+    color: var(--color-text-soft);
   }
 
   address {
@@ -60,11 +57,13 @@ const { address, email, mapUrl, phone } = contact;
     align-items: center;
     column-gap: var(--space-3);
     min-height: 2.75rem;
+    color: inherit;
     text-decoration: none;
     overflow-wrap: anywhere;
   }
 
-  .phone {
+  address .phone {
+    color: var(--color-accent);
     font-family: var(--font-display);
     font-size: clamp(1.625rem, 1.2rem + 2vw, 2.5rem);
     font-weight: 750;

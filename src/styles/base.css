@@ -107,13 +107,6 @@ textarea {
   outline-offset: 3px;
 }
 
-/* Sections on a brand-green ground */
-.on-brand {
-  --color-focus: var(--amber-500);
-  background: var(--color-brand);
-  color: var(--color-on-brand);
-}
-
 .container {
   width: min(100% - 2 * var(--gutter), var(--container));
   margin-inline: auto;
@@ -131,7 +124,7 @@ textarea {
   inset: var(--space-2) auto auto var(--space-2);
   padding: var(--space-3) var(--space-4);
   background: var(--color-accent);
-  color: var(--color-brand);
+  color: var(--color-on-accent);
   font-weight: 600;
 }
 
@@ -143,7 +136,7 @@ textarea {
   overflow: hidden;
 }
 
-/* Buttons: primary (amber), solid (green, for light panels), outline (inherits colour) */
+/* Buttons: primary (gold) and outline (inherits colour) */
 .button {
   display: inline-flex;
   align-items: center;
@@ -167,12 +160,7 @@ textarea {
 
 .button--primary {
   background: var(--color-accent);
-  color: var(--color-brand);
-}
-
-.button--solid {
-  background: var(--color-brand);
-  color: var(--color-on-brand);
+  color: var(--color-on-accent);
 }
 
 .button--outline {
@@ -185,10 +173,6 @@ textarea {
     background: var(--color-accent-hover);
   }
 
-  .button--solid:hover {
-    background: var(--green-700);
-  }
-
   .button--outline:hover {
     background: color-mix(in srgb, currentcolor 12%, transparent);
   }
@@ -196,10 +180,6 @@ textarea {
 
 .button--primary:active {
   background: var(--color-accent-active);
-}
-
-.button--solid:active {
-  background: var(--green-950);
 }
 
 .button:disabled {

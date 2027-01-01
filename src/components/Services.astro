@@ -31,6 +31,7 @@ import { services } from '../data/site';
 <style>
   .services {
     padding-block: var(--section);
+    background: var(--color-surface);
   }
 
   .intro {
@@ -63,10 +64,11 @@ import { services } from '../data/site';
   }
 
   .step :global(.step-mark) {
-    --mark-pending: var(--neutral-200);
+    --mark-pending: var(--color-border);
+    --mark-ring: var(--green-500);
+    --mark-dot: var(--color-text);
 
     width: 100%;
-    color: var(--color-brand);
   }
 
   @media (min-width: 40em) and (max-width: 61.99em) {

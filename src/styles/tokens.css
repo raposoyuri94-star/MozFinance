@@ -1,43 +1,43 @@
-/* Design tokens. Green and amber are sampled from the original logo. */
+/* Design tokens. The dark green, gold and greens are the palette of the original website. */
 :root {
+  color-scheme: dark;
+
   /* Brand */
-  --green-950: #03230f;
-  --green-900: #05331b; /* logo background */
-  --green-800: #0c4728;
+  --green-950: #04110c;
+  --green-900: #071a12;
+  --green-850: #0c2419;
   --green-700: #0e6b3d;
-  --amber-400: #ffb629;
-  --amber-500: #f4a301; /* logo amber */
-  --amber-600: #dd9200;
+  --green-500: #19a55a;
+  --gold-400: #f7c455;
+  --gold-500: #f0b429;
+  --gold-600: #d79c14;
+  --logo-amber: #f4a301; /* only for the logo artwork */
 
   /* Neutrals, tinted towards the brand green */
-  --neutral-0: #fff;
-  --neutral-50: #f2f6f2;
-  --neutral-200: #d5dfd7;
-  --neutral-500: #73857a;
-  --neutral-700: #465a4e;
-  --neutral-900: #0b1f13;
+  --neutral-50: #f2f7f4;
+  --neutral-300: #b7c6bd;
+  --neutral-500: #6f8a7b;
+  --neutral-700: #294536;
 
   /* Roles */
-  --color-bg: var(--neutral-0);
-  --color-surface: var(--neutral-50);
-  --color-brand: var(--green-900);
-  --color-accent: var(--amber-500);
-  --color-accent-hover: var(--amber-400);
-  --color-accent-active: var(--amber-600);
-  --color-text: var(--neutral-900);
-  --color-text-soft: var(--neutral-700);
-  --color-on-brand: #fff;
-  --color-on-brand-soft: #c6d6cb;
-  --color-link: var(--green-700);
-  --color-border: var(--neutral-200);
+  --color-bg: var(--green-900);
+  --color-surface: var(--green-850);
+  --color-sunken: var(--green-950);
+  --color-accent: var(--gold-500);
+  --color-accent-hover: var(--gold-400);
+  --color-accent-active: var(--gold-600);
+  --color-on-accent: var(--green-900);
+  --color-text: var(--neutral-50);
+  --color-text-soft: var(--neutral-300);
+  --color-link: var(--gold-500);
+  --color-border: var(--neutral-700);
   --color-border-control: var(--neutral-500);
-  --color-border-on-brand: #2a5c3f;
-  --color-focus: var(--green-700);
-  --color-success: #0e6b3d;
-  --color-success-bg: #e6f3ea;
-  --color-warning: #7a4b00;
-  --color-error: #b3261e;
-  --color-error-bg: #fcefed;
+  --color-focus: var(--gold-500);
+  --color-success: #7fdca6;
+  --color-success-bg: #0f3523;
+  --color-warning: var(--gold-400);
+  --color-error: #ffa79c;
+  --color-error-bg: #3a1a16;
 
   /* Type */
   --font-display: 'Red Hat Display', 'Red Hat Display Fallback', system-ui, sans-serif;

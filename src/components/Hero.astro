@@ -3,7 +3,7 @@ import Mark from './Mark.astro';
 import { contact, site } from '../data/site';
 ---
 
-<section class="hero on-brand" id="topo">
+<section class="hero" id="topo">
   <div class="container inner">
     <div class="copy">
       <h1>Crédito para funcionários públicos, acompanhado do início ao fim.</h1>
@@ -40,7 +40,7 @@ import { contact, site } from '../data/site';
   .lead {
     max-width: 36rem;
     margin-top: var(--space-5);
-    color: var(--color-on-brand-soft);
+    color: var(--color-text-soft);
   }
 
   .actions {
@@ -51,8 +51,8 @@ import { contact, site } from '../data/site';
   }
 
   .hero :global(.hero-mark) {
-    --mark-ring: var(--green-800);
-    --mark-dot: var(--color-on-brand);
+    --mark-ring: var(--green-700);
+    --mark-dot: var(--color-text);
 
     width: min(88%, 26rem);
     margin: 0 -8% -26% auto;
