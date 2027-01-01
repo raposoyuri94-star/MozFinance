@@ -6,8 +6,8 @@ import { guarantees, services } from '../data/site';
 <section class="services" id="servicos" aria-labelledby="servicos-titulo">
   <div class="container">
     <div class="intro">
-      <h2 id="servicos-titulo">O que oferecemos</h2>
-      <p class="lead">
+      <h2 id="servicos-titulo" data-reveal>O que oferecemos</h2>
+      <p class="lead" data-reveal>
         Serviços pensados para responder às suas necessidades com rapidez, segurança e total transparência.
       </p>
     </div>
@@ -15,8 +15,8 @@ import { guarantees, services } from '../data/site';
     <ol class="steps" role="list">
       {
         services.map(({ title, text, stage }) => (
-          <li class="step">
-            <Mark stage={stage} class="step-mark" />
+          <li class="step" data-step>
+            <Mark id={`servico-${stage}`} stage={stage} class="step-mark" />
             <div>
               <h3>{title}</h3>
               <p>{text}</p>
@@ -29,7 +29,7 @@ import { guarantees, services } from '../data/site';
     <div class="guarantees">
       {
         guarantees.map(({ title, text }) => (
-          <div>
+          <div data-reveal>
             <h3>{title}</h3>
             <p>{text}</p>
           </div>

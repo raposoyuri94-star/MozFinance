@@ -5,7 +5,7 @@ import { contact, site } from '../data/site';
 ---
 
 <section class="about" id="sobre" aria-labelledby="sobre-titulo">
-  <div class="figure">
+  <div class="figure" data-photo>
     <Picture
       src={photo}
       formats={['avif', 'webp']}
@@ -19,19 +19,19 @@ import { contact, site } from '../data/site';
   </div>
 
   <div class="text">
-    <h2 id="sobre-titulo">Quem somos</h2>
-    <p class="lead">
+    <h2 id="sobre-titulo" data-reveal>Quem somos</h2>
+    <p class="lead" data-reveal>
       A {site.name} é uma consultoria financeira especializada em crédito para funcionários públicos em
       Moçambique. Operamos com integridade, rapidez e compromisso com a satisfação dos nossos clientes.
     </p>
     <dl>
-      <div>
+      <div data-reveal>
         <dt>Missão</dt>
         <dd>
           Descomplicar o acesso ao crédito, proporcionando condições justas e um atendimento personalizado.
         </dd>
       </div>
-      <div>
+      <div data-reveal>
         <dt>Localização</dt>
         <dd>
           <strong>{contact.address.street}</strong>, {contact.address.city}, {contact.address.country}
@@ -45,6 +45,7 @@ import { contact, site } from '../data/site';
   .figure {
     display: flex;
     flex-direction: column;
+    overflow: hidden;
   }
 
   .figure :global(picture) {

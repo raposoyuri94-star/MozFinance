@@ -19,7 +19,7 @@ import { site, support } from '../data/site';
         <a class="button button--outline" href="#servicos">Ver serviços</a>
       </div>
     </div>
-    <Mark class="hero-mark" />
+    <Mark id="hero" class="hero-mark" />
   </div>
 </section>
 
@@ -27,7 +27,7 @@ import { site, support } from '../data/site';
   <div class="container items">
     {
       support.map(({ title, text }) => (
-        <div>
+        <div data-reveal>
           <h2>{title}</h2>
           <p>{text}</p>
         </div>
@@ -57,8 +57,9 @@ import { site, support } from '../data/site';
     max-width: 30rem;
     margin-bottom: var(--space-5);
     color: var(--color-accent);
+    font-size: var(--text-small);
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.45;
     text-wrap: balance;
   }
 
@@ -121,14 +122,15 @@ import { site, support } from '../data/site';
     opacity: 0.42;
   }
 
-  .hero :global(.mark-check) {
-    animation: settle 600ms var(--ease) backwards;
+  /* Held back only while its intro is on the way; shown regardless if the script is late. */
+  :global(.motion) .hero :global(.hero-mark) {
+    visibility: hidden;
+    animation: show 0s 2.5s forwards;
   }
 
-  @keyframes settle {
-    from {
-      transform: translateY(-1.5rem);
-      opacity: 0;
+  @keyframes show {
+    to {
+      visibility: visible;
     }
   }
 

@@ -22,6 +22,7 @@ npm run preview   # serve o conteúdo de dist/
 | Cores, letra e espaçamento | `src/styles/tokens.css` |
 | Logótipo (vetorial) | `src/components/mark.ts` e `wordmark.ts` |
 | Regras do formulário | `src/scripts/contact-form.ts` |
+| Animações (GSAP) | `src/scripts/animations.ts` |
 
 ## Formulário de contacto
 

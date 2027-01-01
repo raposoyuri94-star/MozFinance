@@ -41,9 +41,14 @@ const schema = {
   ],
 };
 
+// The fallbacks are system fonts resized to Red Hat's measured width and height,
+// so lines do not reflow when the web fonts arrive.
 const fontFaces = `
 @font-face{font-family:'Red Hat Display';src:url('${displayFont}') format('woff2');font-weight:300 900;font-display:swap}
 @font-face{font-family:'Red Hat Text';src:url('${textFont}') format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Red Hat Display Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Roboto Bold'),local('Roboto-Bold');font-weight:300 900;size-adjust:96.48%;ascent-override:105.51%;descent-override:31.61%;line-gap-override:0%}
+@font-face{font-family:'Red Hat Text Fallback';src:local('Arial'),local('ArialMT'),local('Roboto'),local('Roboto-Regular');font-weight:300 500;size-adjust:98.91%;ascent-override:102.93%;descent-override:30.84%;line-gap-override:0%}
+@font-face{font-family:'Red Hat Text Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Roboto Bold'),local('Roboto-Bold');font-weight:501 700;size-adjust:97.62%;ascent-override:104.29%;descent-override:31.24%;line-gap-override:0%}
 `;
 ---
 
@@ -85,6 +90,9 @@ const fontFaces = `
     <style is:inline set:html={fontFaces}></style>
     <script is:inline>
       document.documentElement.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('motion');
+      }
     </script>
   </head>
   <body>

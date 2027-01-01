@@ -1,27 +1,47 @@
 ---
-import { markDot, markPaths, markViewBox, type MarkStage } from './mark';
+import { markDot, markPaths, markViewBox, ringSweep, type MarkStage } from './mark';
 
 interface Props {
-  /** Parts beyond this stage are drawn in the "pending" tint. */
+  /** Unique on the page: names the mask that lets the ring be drawn. */
+  id: string;
+  /** Parts beyond this stage are shown only as a faint track. */
   stage?: MarkStage;
   class?: string;
 }
 
-const { stage = 'complete', class: className } = Astro.props;
-const ringDone = stage === 'ring' || stage === 'complete';
+const { id, stage = 'complete', class: className } = Astro.props;
+const maskId = `${id}-sweep`;
+const tracked = Astro.props.stage !== undefined;
 ---
 
 <svg class:list={['mark', className]} viewBox={markViewBox} aria-hidden="true" focusable="false">
-  <path class:list={['mark-ring', { 'is-pending': !ringDone }]} d={markPaths.ring}></path>
-  {stage === 'half' && <path class="mark-ring" d={markPaths.half} />}
-  <path class:list={['mark-check', { 'is-pending': stage !== 'complete' }]} d={markPaths.check}></path>
-  <circle class="mark-dot" {...markDot}></circle>
+  <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="330">
+    <path class="sweep" d={ringSweep} data-mark-sweep></path>
+  </mask>
+  {
+    tracked && (
+      <>
+        <path class="track" d={markPaths.ring} />
+        <path class="track" d={markPaths.check} />
+      </>
+    )
+  }
+  {
+    stage !== 'dot' && (
+      <g mask={`url(#${maskId})`}>
+        <path class="mark-ring" d={stage === 'half' ? markPaths.half : markPaths.ring} />
+      </g>
+    )
+  }
+  {stage === 'complete' && <path class="mark-check" d={markPaths.check} data-mark-check />}
+  <circle class="mark-dot" {...markDot} data-mark-dot></circle>
 </svg>
 
 <style>
   .mark {
     display: block;
     height: auto;
+    overflow: visible;
   }
 
   path {
@@ -43,9 +63,16 @@ const ringDone = stage === 'ring' || stage === 'complete';
     fill: var(--mark-dot, currentcolor);
   }
 
-  .is-pending {
+  .track {
     fill: var(--color-text);
     stroke: var(--color-text);
     opacity: 0.17;
+  }
+
+  .sweep {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 64;
+    stroke-linejoin: round;
   }
 </style>
