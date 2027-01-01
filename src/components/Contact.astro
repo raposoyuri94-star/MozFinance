@@ -1,6 +1,6 @@
 ---
 import ContactForm from './ContactForm.astro';
-import { contact } from '../data/site';
+import { contact, site } from '../data/site';
 
 const { address, email, mapUrl, phone } = contact;
 ---
@@ -8,17 +8,33 @@ const { address, email, mapUrl, phone } = contact;
 <section class="contact" id="contacto" aria-labelledby="contacto-titulo">
   <div class="container grid">
     <div class="details">
-      <h2 id="contacto-titulo">Adira ao crédito do funcionário público</h2>
+      <h2 id="contacto-titulo">Fale connosco</h2>
       <p class="lead">
-        Obtenha o crédito de que precisa, com rapidez e segurança. Fale connosco e receba orientação para o
-        seu pedido.
+        Vamos realizar o seu projeto. Envie uma mensagem e receba orientação para o seu pedido de crédito.
       </p>
       <address>
-        <a class="phone" href={`tel:${phone.e164}`}>{phone.display}</a>
-        <a href={`mailto:${email}`}>{email}</a>
-        <a href={mapUrl} target="_blank" rel="noopener">
-          {address.street}, {address.city}<span class="map">Ver no mapa</span>
-        </a>
+        <dl>
+          <div class="wide">
+            <dt>Telefone</dt>
+            <dd><a class="phone" href={`tel:${phone.e164}`}>{phone.display}</a></dd>
+          </div>
+          <div>
+            <dt>E-mail</dt>
+            <dd><a href={`mailto:${email}`}>{email}</a></dd>
+          </div>
+          <div>
+            <dt>Website</dt>
+            <dd><a href={site.url}>{site.domain}</a></dd>
+          </div>
+          <div class="wide">
+            <dt>Morada</dt>
+            <dd>
+              <a href={mapUrl} target="_blank" rel="noopener">
+                {address.street}, {address.city}, {address.country}<span class="map">Ver no mapa</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
       </address>
     </div>
     <ContactForm />
@@ -28,7 +44,6 @@ const { address, email, mapUrl, phone } = contact;
 <style>
   .contact {
     padding-block: var(--section);
-    background: var(--color-surface);
   }
 
   .grid {
@@ -43,12 +58,30 @@ const { address, email, mapUrl, phone } = contact;
   }
 
   address {
-    display: grid;
-    justify-items: start;
-    gap: var(--space-1);
     margin-top: var(--space-6);
     font-style: normal;
     font-weight: 500;
+  }
+
+  dl {
+    display: grid;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  dt {
+    color: var(--color-text-soft);
+    font-size: var(--text-small);
+    font-weight: 400;
+  }
+
+  @media (min-width: 30em) {
+    dl {
+      grid-template-columns: auto 1fr;
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+    }
   }
 
   address a {

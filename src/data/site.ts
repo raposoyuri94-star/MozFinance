@@ -2,11 +2,12 @@ import type { MarkStage } from '../components/mark';
 
 export const site = {
   name: 'MOZ FINANCE',
-  tagline: 'Consultoria financeira',
+  tagline: 'Consultoria Financeira',
   url: 'https://www.mozfinance.co.mz/',
-  title: 'MOZ FINANCE | Crédito para funcionários públicos em Moçambique',
+  domain: 'mozfinance.co.mz',
+  title: 'MOZ FINANCE | Consultoria Financeira & Crédito para Funcionários Públicos',
   description:
-    'Consultoria financeira em Maputo especializada em crédito para funcionários públicos. Acompanhamos o seu pedido do início ao fim, com rapidez, segurança e transparência.',
+    'A MOZ FINANCE ajuda funcionários públicos em Moçambique a obter crédito com rapidez, segurança e transparência.',
 } as const;
 
 const street = 'Rua Marconi 134 R/C';
@@ -24,54 +25,60 @@ export interface NavItem {
 }
 
 export const navigation: readonly NavItem[] = [
-  { label: 'Serviços', href: '#servicos' },
   { label: 'Sobre', href: '#sobre' },
+  { label: 'Serviços', href: '#servicos' },
+  { label: 'Crédito Já', href: '#credito' },
   { label: 'Contacto', href: '#contacto' },
 ];
 
-export interface Service {
+export interface TextItem {
   readonly title: string;
   readonly text: string;
+}
+
+export const support: readonly TextItem[] = [
+  {
+    title: 'Atendimento corporativo',
+    text: 'Soluções claras, com foco em agilidade e documentação simplificada.',
+  },
+  { title: 'Segurança', text: 'Processos protegidos e transparentes.' },
+  { title: 'Acompanhamento', text: 'Suporte em cada etapa do processo.' },
+];
+
+export interface Service extends TextItem {
   /** How much of the brand mark is drawn: it completes as the request advances. */
   readonly stage: MarkStage;
 }
 
+/** The four services that follow a credit request from first contact to approval. */
 export const services: readonly Service[] = [
   {
     stage: 'dot',
     title: 'Atendimento próximo',
-    text: 'Conte-nos o que precisa. Estamos ao seu lado em cada etapa para esclarecer dúvidas e orientar o processo.',
+    text: 'Estamos ao seu lado em cada etapa para esclarecer dúvidas e orientar o processo.',
   },
   {
     stage: 'half',
     title: 'Consultoria especializada',
-    text: 'Fazemos uma análise personalizada para encontrar a melhor solução de crédito para o seu perfil.',
+    text: 'Análise personalizada para encontrar a melhor solução de crédito para o seu perfil.',
   },
   {
     stage: 'ring',
     title: 'Documentação simplificada',
-    text: 'Menos papéis, mais agilidade. Prepara a candidatura com o nosso apoio, sem complicações.',
+    text: 'Menos papéis, mais agilidade. Processo de candidatura descomplicado e com suporte.',
   },
   {
     stage: 'complete',
     title: 'Crédito rápido',
-    text: 'Aprovação em poucas horas, com burocracia mínima e acompanhamento personalizado.',
+    text: 'Aprovação em poucas horas. Burocracia mínima e acompanhamento personalizado para funcionários públicos.',
   },
 ];
 
-export interface Principle {
-  readonly title: string;
-  readonly text: string;
-}
-
-export const principles: readonly Principle[] = [
-  {
-    title: 'Missão',
-    text: 'Descomplicar o acesso ao crédito, com condições justas e um atendimento personalizado.',
-  },
+/** Services that apply to the whole process. */
+export const guarantees: readonly TextItem[] = [
   {
     title: 'Segurança garantida',
-    text: 'Os processos são transparentes e protegidos. Os seus dados são tratados com o máximo rigor.',
+    text: 'Processos transparentes e protegidos. Dados tratados com máximo rigor.',
   },
   {
     title: 'Presença em Moçambique',

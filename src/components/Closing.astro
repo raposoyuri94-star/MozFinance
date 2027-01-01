@@ -1,0 +1,37 @@
+---
+---
+
+<section class="closing" aria-labelledby="adesao-titulo">
+  <div class="container inner">
+    <div>
+      <h2 id="adesao-titulo">Adira ao crédito do funcionário público</h2>
+      <p class="lead">Obtenha o crédito de que precisa, com rapidez e segurança.</p>
+    </div>
+    <a class="button button--primary" href="#credito">Solicitar crédito</a>
+  </div>
+</section>
+
+<style>
+  .closing {
+    padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-tint);
+  }
+
+  .inner {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-6);
+  }
+
+  .lead {
+    margin-top: var(--space-3);
+  }
+
+  @media (min-width: 52em) {
+    .inner {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+  }
+</style>

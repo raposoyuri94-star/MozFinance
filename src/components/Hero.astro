@@ -1,22 +1,38 @@
 ---
 import Mark from './Mark.astro';
-import { contact, site } from '../data/site';
+import { site, support } from '../data/site';
 ---
 
 <section class="hero" id="topo">
   <div class="container inner">
     <div class="copy">
-      <h1>Crédito para funcionários públicos, acompanhado do início ao fim.</h1>
+      <p class="audience">
+        Crédito para funcionários públicos em Moçambique: rápido, seguro e transparente
+      </p>
+      <h1>Consultoria financeira para aprovar o seu crédito com confiança.</h1>
       <p class="lead">
-        A {site.name} é uma consultoria financeira em Maputo. Analisamos o seu perfil, simplificamos a
-        documentação e orientamos o seu pedido com rapidez, segurança e transparência.
+        A <strong>{site.name}</strong> orienta o seu processo do início ao fim, com soluções rápidas, seguras e
+        transparentes.
       </p>
       <div class="actions">
         <a class="button button--primary" href="#credito">Solicitar crédito</a>
-        <a class="button button--outline" href={`tel:${contact.phone.e164}`}>Ligar {contact.phone.display}</a>
+        <a class="button button--outline" href="#servicos">Ver serviços</a>
       </div>
     </div>
     <Mark class="hero-mark" />
+  </div>
+</section>
+
+<section class="support" aria-label="Como trabalhamos">
+  <div class="container items">
+    {
+      support.map(({ title, text }) => (
+        <div>
+          <h2>{title}</h2>
+          <p>{text}</p>
+        </div>
+      ))
+    }
   </div>
 </section>
 
@@ -37,10 +53,52 @@ import { contact, site } from '../data/site';
     padding-block: clamp(2.75rem, 1.5rem + 6vw, 7.5rem) var(--space-7);
   }
 
+  .audience {
+    max-width: 30rem;
+    margin-bottom: var(--space-5);
+    color: var(--color-accent);
+    font-weight: 600;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
   .lead {
     max-width: 36rem;
     margin-top: var(--space-5);
     color: var(--color-text-soft);
+  }
+
+  .lead strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .support {
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+    border-block: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .items {
+    display: grid;
+    gap: var(--space-5) clamp(2rem, 5vw, 5rem);
+  }
+
+  .support h2 {
+    font-size: var(--text-h3);
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+  }
+
+  .support p {
+    margin-top: var(--space-1);
+    color: var(--color-text-soft);
+  }
+
+  @media (min-width: 46em) {
+    .items {
+      grid-template-columns: 1.5fr 1fr 1fr;
+    }
   }
 
   .actions {
