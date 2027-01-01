@@ -54,7 +54,9 @@ const { base = '' } = Astro.props;
     z-index: 10;
     top: 0;
     border-bottom: 1px solid var(--color-border);
-    background: var(--color-bg);
+    background: var(--color-bar);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
   }
 
   .bar {
@@ -139,7 +141,7 @@ const { base = '' } = Astro.props;
       overscroll-behavior: contain;
       padding: var(--space-2) var(--gutter) var(--space-5);
       border-bottom: 1px solid var(--color-border);
-      background: var(--color-bg);
+      background: var(--color-menu);
       visibility: hidden;
       opacity: 0;
       transform: translateY(-0.5rem);

@@ -51,11 +51,16 @@ import { contact, site } from '../data/site';
   }
 
   .hero :global(.hero-mark) {
-    --mark-ring: var(--green-700);
+    --mark-ring: var(--green-500);
     --mark-dot: var(--color-text);
 
     width: min(88%, 26rem);
     margin: 0 -8% -26% auto;
+  }
+
+  /* Opacity, not a translucent fill: fill and stroke overlap and would show an edge. */
+  .hero :global(.mark-ring) {
+    opacity: 0.42;
   }
 
   .hero :global(.mark-check) {

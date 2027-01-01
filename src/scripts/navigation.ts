@@ -46,12 +46,18 @@ function highlightCurrentSection(nav: HTMLElement): void {
   if (links.size === 0) return;
 
   // A section is current while it crosses a thin band 40% down the viewport.
+  // Where two sections meet, both can touch the band: the later one wins.
+  const visible = new Set<Element>();
   const observer = new IntersectionObserver(
     (entries) => {
       for (const { target, isIntersecting } of entries) {
-        const link = links.get(target);
-        if (isIntersecting) link?.setAttribute('aria-current', 'true');
-        else link?.removeAttribute('aria-current');
+        if (isIntersecting) visible.add(target);
+        else visible.delete(target);
+      }
+      const current = [...links.keys()].filter((section) => visible.has(section)).at(-1);
+      for (const [section, link] of links) {
+        if (section === current) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
       }
     },
     { rootMargin: '-40% 0px -59% 0px' },

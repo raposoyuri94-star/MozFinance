@@ -5,7 +5,6 @@
   /* Brand */
   --green-950: #04110c;
   --green-900: #071a12;
-  --green-850: #0c2419;
   --green-700: #0e6b3d;
   --green-500: #19a55a;
   --gold-400: #f7c455;
@@ -16,13 +15,19 @@
   /* Neutrals, tinted towards the brand green */
   --neutral-50: #f2f7f4;
   --neutral-300: #b7c6bd;
-  --neutral-500: #6f8a7b;
-  --neutral-700: #294536;
+  --neutral-500: #8ba698;
 
   /* Roles */
   --color-bg: var(--green-900);
-  --color-surface: var(--green-850);
-  --color-sunken: var(--green-950);
+
+  /* Translucent layers: the page backdrop (see base.css) shows through them. */
+  --color-surface: rgb(255 255 255 / 4.5%);
+  --color-field: rgb(255 255 255 / 6%);
+  --color-sunken: rgb(0 0 0 / 38%);
+  --color-bar: rgb(6 18 12 / 76%);
+  --color-menu: rgb(6 20 13 / 97%);
+  --backdrop-green: rgb(25 165 90 / 34%);
+  --backdrop-gold: rgb(240 180 41 / 20%);
   --color-accent: var(--gold-500);
   --color-accent-hover: var(--gold-400);
   --color-accent-active: var(--gold-600);
@@ -30,7 +35,7 @@
   --color-text: var(--neutral-50);
   --color-text-soft: var(--neutral-300);
   --color-link: var(--gold-500);
-  --color-border: var(--neutral-700);
+  --color-border: rgb(255 255 255 / 14%);
   --color-border-control: var(--neutral-500);
   --color-focus: var(--gold-500);
   --color-success: #7fdca6;
@@ -69,4 +74,16 @@
 
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --duration: 180ms;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --color-surface: #0c2419;
+    --color-field: #12301f;
+    --color-sunken: var(--green-950);
+    --color-bar: var(--green-900);
+    --color-menu: var(--green-900);
+    --backdrop-green: transparent;
+    --backdrop-gold: transparent;
+  }
 }
